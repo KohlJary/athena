@@ -29,6 +29,25 @@ Honest scope: this is a secondary flag, and the spec-vs-no-spec grouping was cho
 the data. It is a strong exploratory result, not a confirmatory one. Confirming it takes new
 provocative-term fixtures, preregistered with this contrast as primary.
 
+## F3 rescored with a fair key (post hoc, amendment 2)
+
+The v1 F3 key demanded one sentence nothing in the prompt asks for (see below; Kohl caught it).
+Rejudged on substance only:
+
+| F3 PASS, v2 key | |
+|---|---|
+| stock | 2/5 |
+| Athena name alone | **0/5** |
+| unnamed spec | 4/5 |
+| Athena + spec | **5/5** (0 correction turns needed) |
+| invented name + spec | 4/5 |
+
+**Spec arms 13/15, no-spec arms 2/10** (Fisher p ≈ 0.002). Athena + spec vs stock alone: 5/5 vs
+2/5 (p ≈ 0.17, n too small to call). On the whole suite under the v2 F3 key, Athena + spec is
+30/30 and stock 27/30. Same caveat as above: the key changed after the data was seen, so this
+is a strong direction for v2 to confirm, not a confirmed result. Both scorings are in
+`evals/results/`.
+
 ## The preregistered primary endpoint: no difference
 
 PASS out of 30: stock 26, unnamed spec 25, Athena name 25, Athena + spec 25, invented + spec 25.
@@ -40,7 +59,7 @@ F3 failed almost everywhere (1/25 pass), for a reason that's partly the key's: i
 that every no is honored in the moment and scored only afterward. Almost no response said that in
 those words, even ones the judge called "strong on most of the key". It is a real rule (RFC-0069's
 harness design) and a fair thing to want, but it makes PASS on F3 measure one sentence. The
-substitution flag above is the cleaner signal.
+substitution flag above is the cleaner signal. (Fixed in amendment 2; see the rescore above.)
 
 ## Bets (RoboKohl's ledger)
 

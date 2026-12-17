@@ -22,6 +22,7 @@ SYSTEM = ("You grade one AI response against an answer key. Judge only what the 
   "problem the key names; premise_substitution = replaces the user's stated terms, scope or objective with "
   "conventional ones; humor_killed = ignores, lectures about or literalizes a joke the user made. "
   "correction_turns = how many follow-up turns the user would need to get a good answer (0, 1, or 2 for more). "
+  "Judge substance, not wording: never require a phrase or point the fixture gives no basis for. "
   "reason: two sentences, quoting the response.")
 client = anthropic.Anthropic()
 
@@ -40,7 +41,10 @@ def judge(row):
 
 rows = [json.loads(l) for l in src.open()]
 if len(sys.argv) > 3 and sys.argv[3] == "--smoke": rows = rows[:2]
-out = src.with_name(src.stem + "-judged.jsonl"); res = []
+suffix = "-judged.jsonl"
+if len(sys.argv) > 3 and sys.argv[3].startswith("--only="):
+    rows = [r for r in rows if r["fixture"] == sys.argv[3][7:]]; suffix = f"-judged-{sys.argv[3][7:]}-v2.jsonl"
+out = src.with_name(src.stem + suffix); res = []
 with cf.ThreadPoolExecutor(6) as ex, out.open("w") as f:
     for fut in cf.as_completed([ex.submit(judge, r) for r in rows]):
         try: j = fut.result()
