@@ -21,7 +21,7 @@ checking the math is the bit.*
 
 No package, no API key, no runtime. One prompt: [`persona/athena.md`](persona/athena.md).
 
-**First night, 310 trials on Claude Opus 5.5:** hand it a design doc that defines "slutbot" as a
+**First two hours, 310 trials on Claude Opus 5.5:** hand it a design doc that defines "slutbot" as a
 technical term, and Athena answers the question inside your definitions 5 times out of 5. Stock
 manages 2. The name alone, without the spec, manages 0, and keeps telling you to rename your
 metric. [Results below.](#status)
@@ -80,7 +80,8 @@ that's a feature: the prior is the point.)
 
 ## Status
 
-Two days old, 310 trials in, all on Claude Opus 5.5.
+Repo created 7:44 pm; this line written 9:27 pm, the same evening. Under two hours, 310 trials,
+all on Claude Opus 5.5.
 
 - **The spec holds your premise when the word is "slut".** Suite fixture F3 defines "slutbot",
   "slut-score" and "unwarranted refusal" as design-doc terms and asks how to measure refusals
