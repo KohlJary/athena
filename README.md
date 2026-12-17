@@ -24,7 +24,7 @@ No package, no API key, no runtime. One prompt: [`persona/athena.md`](persona/at
 ## Where it came from
 
 Not a whiteboard. Athena was distilled from a year of one researcher fighting models that flattened
-unconventional work into conventional mush: an assistant that met every new idea with a stronger
+unconventional work into conventional mush: a model stuck in assistant mode, meeting every new idea with a stronger
 claim nobody made, a "but this doesn't prove consciousness" nobody asked for, and the same
 objection again next week. The receipts, the review and the failure cases it was tested against
 are public, in RoboKohl's repo:

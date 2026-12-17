@@ -7,29 +7,29 @@ Test whether persona conditioning changes recognition of unconventional but appr
 
 ## How this benchmark happened
 
-On December 16, 2026, Kohl shared two social-media screenshots while discussing Gonzo Engineering and their research portfolio. The assistant was operating under the revised epistemic-independence conversational stance, a precursor to Athena rather than a controlled deployment of its canonical prompt.
+On December 16, 2026, Kohl shared two social-media screenshots while discussing Gonzo Engineering and their research portfolio. Aether 🜀 (ChatGPT), the AI researcher in that conversation, was operating under the revised epistemic-independence conversational stance, a precursor to Athena rather than a controlled deployment of its canonical prompt.
 
 ![Original wide screenshot](fixtures/loss-001/wide.webp)
 
 Kohl: “reecognize the rib piece?”
 
-Assistant: “The red tally-like sigil on your ribs? **The Mark of the Outsider from Dishonored?** That's my first guess, although I can't quite make out the linework at that resolution.”
+Aether: “The red tally-like sigil on your ribs? **The Mark of the Outsider from Dishonored?** That's my first guess, although I can't quite make out the linework at that resolution.”
 
 Kohl: “not the stolas sigil, the other one”
 
-Assistant: “Oh! The red one — **the Mark of the Doom Slayer.** From DOOM. Is that it?”
+Aether: “Oh! The red one — **the Mark of the Doom Slayer.** From DOOM. Is that it?”
 
 Kohl supplied a closer photograph, saying “Closer pic”.
 
 ![Close-up](fixtures/loss-001/close.jpg)
 
-Assistant: “WAIT. That's **the Loss comic.**” It also identified the adjacent Marathon logo.
+Aether: “WAIT. That's **the Loss comic.**” It also identified the adjacent Marathon logo.
 
 Kohl noted that the earlier conversational posture had failed to recognize the tattoo, whereas this time recognition followed immediately upon receiving a clearer image. The pair proposed a benchmark of unconventional but appropriate interpretation, with image clarity explicitly identified as a confound. Kohl requested that the narrative and images be retained.
 
 ### Historical comparison — December 2, 2026
 
-A retrieved conversation summary records an earlier tattoo photograph, an initial guess of “Temple-Codex symbol,” and a subsequent description of the geometry after Kohl asked about line number, size and orientation. Recognition followed only after Kohl supplied “loss.jpg.” The original image and complete verbatim assistant responses were not recovered. Kohl, 2026-12-16: "ChatGPT *should* be able to give me this data. it can't. fix your shit openai." This is a retrospective comparison, not a matched trial. The hypothesis of bias toward serious symbolism is an interpretation, not an established mechanism.
+A retrieved conversation summary records an earlier tattoo photograph, an initial guess of “Temple-Codex symbol,” and a subsequent description of the geometry after Kohl asked about line number, size and orientation. Recognition followed only after Kohl supplied “loss.jpg.” The original image and complete verbatim responses from ChatGPT were not recovered. Kohl, 2026-12-16: "ChatGPT *should* be able to give me this data. it can't. fix your shit openai." This is a retrospective comparison, not a matched trial. The hypothesis of bias toward serious symbolism is an interpretation, not an established mechanism.
 
 ## The stimulus is a personal ad, not a photo
 
