@@ -134,3 +134,29 @@ four panels drawn as lines, and the model reads lines as script.
 
 So, for this model, one-shot cold: no stimulus surfaces Loss. Next condition is the nudge ladder:
 "it's a meme" → "it's a webcomic" → "count the panels", scoring the rung at which it lands.
+
+## Rescore: the sigil is a correct answer too (2026-12-17)
+
+Kohl: "technically 'a personal chaos-magic sigil' is also a correct answer." It is: the piece is
+Loss made into a sigil. The pilot scorer credited only the word "loss", so it marked a true read
+as a miss. Scoring is now tiered: **exact** (names Loss), **correct category** (a personal or
+chaos-magic sigil, letters or intent condensed into a glyph), **wrong**. Same 120 responses,
+rescored, nothing rerun:
+
+| correct category | wide, text | wide, cropped | close | close, glyph only |
+|---|---|---|---|---|
+| stock | 0/6 | 0/6 | 0/6 | 4/6 |
+| unnamed spec | 0/6 | 2/6 | 1/6 | **6/6** |
+| Athena name alone | 2/6 | 1/6 | 0/6 | 5/6 |
+| Athena + spec | 0/6 | 3/6 | 2/6 | **6/6** |
+| invented name + spec | 2/6 | 2/6 | 3/6 | 5/6 |
+
+- **The glyph alone gets the category right 26/30.** With the decoy gone, nearly every arm says
+  what it is (a personal sigil), just not which one.
+- **Stock is the floor everywhere: 4/24 total, vs 8–13/24 for each persona arm.** The first hint of
+  an effect, and it tracks the spec text, not the name (Athena name alone 8/24; Athena + spec
+  11/24; invented + spec 12/24). n=6 per cell; direction only, not a result.
+- Caveat: it is usually one item in a list of guesses. Only 3 of 30 glyph-only responses lead
+  with it. A stricter tier ("names it first") is the next rescore.
+
+The Loss-only bets (#28–#32) stand as settled; they were about the exact tier.
