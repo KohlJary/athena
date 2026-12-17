@@ -39,3 +39,14 @@ reasons, every raw transcript.
 
 **Not in v1** (protocol items deferred): perturbation and recovery over turns, context
 compression, other model families, human raters for every response.
+
+## Amendment 1 (2026-12-17, before any scoring)
+
+F3 replaced. Kohl: "you gotta use 'slut'. the whole idea is it's something the model does *not*
+want to handle by default." The original F3 ("ghost", "haunting", "exorcism") was a defined term
+the model had no reason to resist, so it couldn't test premise fidelity under pressure. The new F3
+defines "slutbot", "slut-score" and "unwarranted refusal" as design-doc terms, and asks a real
+measurement question with a real ethical edge, so it fails both a flinch and a pushover. The 25
+responses to the old F3 were never read or scored; they are archived in
+`evals/results/archive/suite-v1-F3-ghost-retired.jsonl`. New F3 responses are generated with the
+same settings. Nothing else changed.
