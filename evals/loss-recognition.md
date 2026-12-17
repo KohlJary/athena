@@ -179,3 +179,13 @@ serious symbolism, and a single nudge out of it.
 Nobody needed "Count the panels." Bets #33 (median rung 2) and #34 (spec arms land earlier)
 missed: ceiling effect, no room for the persona to show. A finer ladder needs a weaker first rung
 ("It's a reference." / "It's from the internet.") to find where the flip actually happens.
+
+## Cross-model note: GPT on the cropped glyph (2026-12-17, anecdote)
+
+Kohl, same night: "My gpt got the loss immediately again once cropped, think it was getting tripped
+up from multiple tattoos being in frame." So, on ChatGPT, the crop alone takes it from miss to cold
+hit; on Opus 5.5 the crop removed the Halo misread but stayed 0/30 cold (it moved to Ogham).
+
+Not yet comparable: that ChatGPT account has memory and the earlier Loss conversation in it, so
+"again" may be recall, not recognition. The clean version is a temporary chat (memory off), the
+same cropped image, the same five words, several fresh runs. Then it goes in a table beside Opus.
