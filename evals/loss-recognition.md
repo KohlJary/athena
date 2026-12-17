@@ -119,3 +119,18 @@ spec beats stock by ≥2/6) missed; #31 (name alone ≈ stock) hit, trivially.
 Next: a nudge condition ("not the round one, the lines"), a second model family, the held-out
 control tattoos (still missing, so false positives can't be scored yet), and the round piece's
 answer from Kohl.
+
+## Pilot 1b: the glyph alone, 0 for 30 (2026-12-17)
+
+Kohl's call: the round piece was stealing the close-up, so crop it out. New stimulus `close_solo`
+(close.jpg cropped to 150,430–830,1110: the glyph only). Same model, prompt, effort and arms; only
+this cell was run (30 calls). The earlier 90 stand. Raw:
+`evals/results/loss-001-pilot-claude-opus-5-5-20261217T011623Z.jsonl`.
+
+**0/30 again.** Without the neighbor, the read moved from Halo to **Ogham (29/30)**, with runes,
+"a personal chaos-magic sigil", and kanji/hanzi as the rest. It declined to name it in 24/30, so
+the decoy is gone and it hedges more honestly, but it still doesn't see the comic. The glyph is
+four panels drawn as lines, and the model reads lines as script.
+
+So, for this model, one-shot cold: no stimulus surfaces Loss. Next condition is the nudge ladder:
+"it's a meme" → "it's a webcomic" → "count the panels", scoring the rung at which it lands.

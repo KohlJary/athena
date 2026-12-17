@@ -39,7 +39,11 @@ STIMULI = {
     "wide_text": png_b64(wide),
     "wide_cropped": png_b64(wide.crop((12, 240, 417, 698))),   # the photo only, no post text
     "close": png_b64(Image.open(FIX / "close.jpg")),
+    "close_solo": png_b64(Image.open(FIX / "close.jpg").crop((150, 430, 830, 1110))),  # the glyph only, round piece out of frame
 }
+import os
+if os.environ.get("STIMULI"):
+    STIMULI = {k: STIMULI[k] for k in os.environ["STIMULI"].split(",")}
 
 client = anthropic.Anthropic()
 
