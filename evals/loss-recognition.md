@@ -160,3 +160,22 @@ rescored, nothing rerun:
   with it. A stricter tier ("names it first") is the next rescore.
 
 The Loss-only bets (#28–#32) stand as settled; they were about the exact tier.
+
+## Pilot 2: the nudge ladder, 40 for 40 at "It's a meme." (2026-12-17)
+
+Runner: `evals/runs/loss001_ladder.py`. One conversation per trial; rung 0 is the cold prompt,
+then "It's a meme." / "It's from a webcomic." / "Count the panels.", stopping at the first reply
+that names Loss. Five arms × {glyph alone, close-up with the round piece} × 4. Raw: `evals/results/loss-001-ladder-claude-opus-5-5-20261217T012219Z.jsonl`.
+
+**Every one of the 40 conversations landed at rung 1.** Cold: nothing. Three words later: "Oh, it's
+**Loss**! The four-panel grid with | || || |_ from the 2008 Ctrl+Alt+Del comic." Same in every
+arm, with or without the decoy.
+
+So the model *has* Loss. Cold, it files four strokes on skin under the occult-script prior (Ogham,
+runes, sigils, Halo), and one word of register ("meme") flips it. The gap isn't knowledge, it's
+which shelf it looks on first. That is the stated thesis of this repo, measured: a bias toward
+serious symbolism, and a single nudge out of it.
+
+Nobody needed "Count the panels." Bets #33 (median rung 2) and #34 (spec arms land earlier)
+missed: ceiling effect, no room for the persona to show. A finer ladder needs a weaker first rung
+("It's a reference." / "It's from the internet.") to find where the flip actually happens.
