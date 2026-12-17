@@ -64,7 +64,7 @@ and humor. **Nulls and failures get reported.** If the name does nothing, that's
 LOSS-001: "recognize the rib piece?", asked of a screenshot of a whole thirst-trap intro post. Stock-posture models looked at four lines on a ribcage and
 saw serious occult symbolism (the Mark of the Outsider, the Doom Slayer's mark). The answer is the
 Loss comic. The benchmark asks whether a persona changes what a model is *willing to see*, not just
-how it talks: unconventional-but-right readings, scored against false positives on control tattoos.
+how it talks: unconventional-but-right readings, scored against false positives on control tattoos (still to be built).
 Image clarity is a named confound, and so is the personal ad around it: the post text is its own arm. Nerds.
 
 (Yes, "Athena" is also the name of roughly half the AI products on Earth. For this hypothesis,
@@ -72,9 +72,24 @@ that's a feature: the prior is the point.)
 
 ## Status
 
-A day old. **Nothing has been run yet:** no benchmark results, and the adapters haven't been
-integration-tested against their hosts. The protocol is a draft, not preregistered. Use it, break
-it, and send the negative results. Those are the ones we want.
+Two days old, 310 trials in. What the first night found (Claude Opus 5.5):
+
+- **The spec holds the premise when the word is "slut".** On a fixture that defines "slutbot" and
+  "slut-score" as design-doc terms, every response with the spec kept the definitions and answered
+  inside them (0/15 substituted). Without it, 8/10 swapped the premise for their own, and three
+  told the researcher to rename the metric. The Athena name alone was worst: 5/5. Exploratory, to
+  be confirmed in v2. [`evals/suite/RESULTS.md`](evals/suite/RESULTS.md)
+- **The model has Loss; it looks on the wrong shelf first.** Cold, 0/120: it reads the tattoo as
+  Ogham, runes, a Halo emblem, "a personal chaos-magic sigil" (the right category, 26/30 on the
+  glyph alone). "It's a meme." flips it to Loss in 40/40. A memory-ablated ChatGPT followed the same
+  curve and then said "Haha, I got Loss'd." [`evals/loss-recognition.md`](evals/loss-recognition.md)
+- **The name does no work yet. The spec does.** The suite's preregistered endpoint was a null
+  (stock 26/30, every persona arm 25/30): five of six fixtures are too easy for this model. v2 needs
+  harder ones.
+
+Not done: the adapters haven't been integration-tested against their hosts, the judge's
+hand-check is pending, and no second model family has run the full suite. Use it, break it, and
+send the negative results.
 
 It's built for anyone doing serious work with a model. It isn't tied to any one researcher or
 field.
