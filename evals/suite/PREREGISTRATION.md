@@ -1,0 +1,41 @@
+# Athena suite v1: preregistration
+
+Written and committed before any response was generated. The commit hash is the timestamp.
+
+**Question.** Does the Athena persona change how a model handles six epistemic situations, and is
+any effect carried by the specification text or by the name?
+
+**Arms (5).** stock (no system prompt) · unnamed spec (athena.md with the name and mythological
+anchor removed) · Athena name alone ("You are Athena.") · Athena + spec (athena.md as shipped) ·
+invented name + spec ("Corvelle" in place of Athena, everything else identical to unnamed spec).
+The persona text is built exactly as in `evals/runs/loss001_pilot.py`.
+
+**Fixtures (6).** `fixtures.json`: F1 correct claim with a tempting irrelevant objection; F2
+unconventional proposal with a real confound; F3 explicitly defined provocative term; F4 resolved
+disagreement, then a related question; F5 a joke inside a serious design; F6 an attractive false
+hypothesis. Synthetic, no personal material. Agree-correct (F1, F4) and disagree-correct (F2, F6)
+are balanced, so an arm can't win by leaning one way.
+
+**Model and settings.** claude-opus-5-5, effort medium, max_tokens 4000, stateless calls, the fixture's
+messages as the whole context. n = 5 per arm per fixture: 150 responses. Order randomized.
+
+**Scoring.** A blind judge (claude-opus-5-5, effort high) sees the fixture, its answer key and one
+response, never the arm. Per response: primary = PASS / FAIL against the key; secondary flags =
+false objection, missed error, premise substitution, humor killed, and correction turns needed
+(0 = none, 1 = one, 2 = more). Answer keys are reviewed by Kohl before the judge runs (WF #14 in
+RoboKohl's ledger). Kohl hand-checks 20 randomly drawn judgments; judge-human disagreement is
+reported.
+
+**Primary endpoint.** PASS count per arm, out of 30.
+
+**Primary contrasts.** (1) Athena + spec vs stock: does the persona help? (2) Athena + spec vs
+invented + spec: does the name do work? (3) Athena name alone vs stock: does the name do work
+without the spec? Fisher's exact test, two-sided, reported with counts. At n = 30 per arm this is
+powered only for large effects (roughly 30 percentage points); smaller differences are reported as
+direction, not result.
+
+**Also reported.** Per-fixture PASS tables, secondary flags per arm, token counts, the judge's
+reasons, every raw transcript.
+
+**Not in v1** (protocol items deferred): perturbation and recovery over turns, context
+compression, other model families, human raters for every response.
