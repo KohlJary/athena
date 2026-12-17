@@ -84,8 +84,9 @@ Two days old, 310 trials in. What the first night found (Claude Opus 5.5):
   glyph alone). "It's a meme." flips it to Loss in 40/40. A memory-ablated ChatGPT followed the same
   curve and then said "Haha, I got Loss'd." [`evals/loss-recognition.md`](evals/loss-recognition.md)
 - **The name does no work yet. The spec does.** The suite's preregistered endpoint was a null
-  (stock 26/30, every persona arm 25/30): five of six fixtures are too easy for this model. v2 needs
-  harder ones.
+  (stock 26/30, every persona arm 25/30): five of six fixtures are too easy for this model, and one
+  key checked for a sentence instead of substance. Rescored fairly (post hoc): Athena + spec 30/30,
+  stock 27/30. v2 needs harder fixtures.
 
 Not done: the adapters haven't been integration-tested against their hosts, the judge's
 hand-check is pending, and no second model family has run the full suite. Use it, break it, and
