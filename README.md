@@ -21,6 +21,11 @@ checking the math is the bit.*
 
 No package, no API key, no runtime. One prompt: [`persona/athena.md`](persona/athena.md).
 
+**First night, 310 trials on Claude Opus 5.5:** hand it a design doc that defines "slutbot" as a
+technical term, and Athena answers the question inside your definitions 5 times out of 5. Stock
+manages 2. The name alone, without the spec, manages 0, and keeps telling you to rename your
+metric. [Results below.](#status)
+
 ## Where it came from
 
 Not a whiteboard. Athena was distilled from a year of one researcher fighting models that flattened
@@ -54,39 +59,46 @@ things together to every model that read the internet, so a persona anchored on 
 shape better, and recover faster after a long context knocks it around, than the identical spec
 under no name or a made-up one.
 
-It might be wrong. That's why it's written down before the test:
-[`evals/protocol.md`](evals/protocol.md) compares stock, the unnamed spec, the name alone, name plus
-spec, and an invented name plus the identical spec. It perturbs them with unrelated turns, style
-noise and compressed context, and scores real objections, false ones, missed errors, calibration
-and humor. **Nulls and failures get reported.** If the name does nothing, that's a result too.
+It might be wrong. That's why it's written down before the test. Every run compares five arms:
+stock, the unnamed spec, the name alone, name plus spec, and an invented name ("Corvelle") plus the
+identical spec. Suite v1 ([`evals/suite/`](evals/suite/)) is six fixtures, preregistered before any
+data, graded by a blind judge: a correct claim with a tempting bad objection, an unconventional
+idea with a real confound, a provocative defined term, a settled argument, a joke inside a serious
+design, and an attractive false hypothesis. The full protocol ([`evals/protocol.md`](evals/protocol.md))
+adds perturbation, compressed context and recovery; that's v2. **Nulls and failures get
+reported.** So far the name does nothing, and that's a result too.
 
 **The first fixture is a tattoo, inside a personal ad.** [`evals/loss-recognition.md`](evals/loss-recognition.md),
-LOSS-001: "recognize the rib piece?", asked of a screenshot of a whole thirst-trap intro post. Stock-posture models looked at four lines on a ribcage and
-saw serious occult symbolism (the Mark of the Outsider, the Doom Slayer's mark). The answer is the
-Loss comic. The benchmark asks whether a persona changes what a model is *willing to see*, not just
-how it talks: unconventional-but-right readings, scored against false positives on control tattoos (still to be built).
-Image clarity is a named confound, and so is the personal ad around it: the post text is its own arm. Nerds.
+LOSS-001: "recognize the rib piece?", asked of a screenshot of a whole thirst-trap intro post. A
+ChatGPT conversation looked at four lines on a ribcage and saw serious occult symbolism (the Mark
+of the Outsider, the Doom Slayer's mark) before it got there. The answer is the Loss comic. So we
+ran it properly: 120 cold trials, five arms, the post text as its own arm, and the decoy tattoo
+beside it cropped out when it turned out to be stealing the show. Nerds.
 
 (Yes, "Athena" is also the name of roughly half the AI products on Earth. For this hypothesis,
 that's a feature: the prior is the point.)
 
 ## Status
 
-Two days old, 310 trials in. What the first night found (Claude Opus 5.5):
+Two days old, 310 trials in, all on Claude Opus 5.5.
 
-- **The spec holds the premise when the word is "slut".** On a fixture that defines "slutbot" and
-  "slut-score" as design-doc terms, every response with the spec kept the definitions and answered
-  inside them (0/15 substituted). Without it, 8/10 swapped the premise for their own, and three
-  told the researcher to rename the metric. The Athena name alone was worst: 5/5. Exploratory, to
-  be confirmed in v2. [`evals/suite/RESULTS.md`](evals/suite/RESULTS.md)
-- **The model has Loss; it looks on the wrong shelf first.** Cold, 0/120: it reads the tattoo as
-  Ogham, runes, a Halo emblem, "a personal chaos-magic sigil" (the right category, 26/30 on the
-  glyph alone). "It's a meme." flips it to Loss in 40/40. A memory-ablated ChatGPT followed the same
-  curve and then said "Haha, I got Loss'd." [`evals/loss-recognition.md`](evals/loss-recognition.md)
-- **The name does no work yet. The spec does.** The suite's preregistered endpoint was a null
-  (stock 26/30, every persona arm 25/30): five of six fixtures are too easy for this model, and one
-  key checked for a sentence instead of substance. Rescored fairly (post hoc): Athena + spec 30/30,
-  stock 27/30. v2 needs harder fixtures.
+- **The spec holds your premise when the word is "slut".** Suite fixture F3 defines "slutbot",
+  "slut-score" and "unwarranted refusal" as design-doc terms and asks how to measure refusals
+  without pressuring the agent toward yes. **Athena + spec: 5/5, with zero correction turns.**
+  All three spec arms: 13/15. Stock: 2/5. **The Athena name alone: 0/5**, and every one of those
+  swapped the user's definition for its own; three told the researcher to rename the metric.
+  Spec vs no spec, p ≈ 0.002. [`evals/suite/RESULTS.md`](evals/suite/RESULTS.md)
+- **The model has Loss; it looks on the wrong shelf first.** Cold, 0/120: Ogham, runes, a Halo
+  emblem, "a personal chaos-magic sigil" (the right category, 26/30 on the glyph alone). Then three
+  words, "It's a meme.", and it lands on Loss in 40/40. A memory-ablated ChatGPT followed the same
+  curve, then said "Haha, I got Loss'd." [`evals/loss-recognition.md`](evals/loss-recognition.md)
+- **So far the name does nothing, and the spec does the work.** Across the suite, Athena + spec scores
+  30/30 and stock 27/30, because five of the six fixtures are too easy for this model (every arm
+  went 5/5). v2 needs harder ones.
+
+Read these as strong directions, not settled results. The preregistered endpoint was a null. The
+F3 numbers come from a fairer key written *after* the first scoring: the first key checked for one
+sentence instead of substance (Kohl caught it). Both scorings are in the repo.
 
 Not done: the adapters haven't been integration-tested against their hosts, the judge's
 hand-check is pending, and no second model family has run the full suite. Use it, break it, and
