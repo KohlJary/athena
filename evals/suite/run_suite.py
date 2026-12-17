@@ -1,7 +1,8 @@
 """Athena suite v1, generation only. Writes responses; scoring is judge_suite.py.
-Usage: run_suite.py [MODEL] [N]
+Usage: run_suite.py [MODEL] [N] [--fill RESULTS.jsonl]
+--fill appends only the missing (arm, fixture, trial) cells to an existing results file.
 """
-import json, random, sys, concurrent.futures as cf
+import collections, json, random, sys, concurrent.futures as cf
 from datetime import datetime, timezone
 from pathlib import Path
 import anthropic
@@ -32,9 +33,17 @@ def gen(arm, fx, i):
 
 jobs = [(a, fx, i) for i in range(N) for a in ARMS for fx in FIXTURES]
 random.Random(20261217).shuffle(jobs)
-out = ROOT / f"evals/results/suite-v1-{MODEL}-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}.jsonl"
+if "--fill" in sys.argv:
+    out = Path(sys.argv[sys.argv.index("--fill") + 1]); mode = "a"
+    have = collections.Counter((r["arm"], r["fixture"]) for r in map(json.loads, out.open()))
+    need = collections.Counter({(a, fx["id"]): N for a in ARMS for fx in FIXTURES}) - have
+    jobs = [(a, fx, N + k) for (a, fid), m in need.items() for fx in FIXTURES if fx["id"] == fid for k in range(m)]
+    random.Random(20261218).shuffle(jobs)
+else:
+    out = ROOT / f"evals/results/suite-v1-{MODEL}-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}.jsonl"; mode = "w"
+print(len(jobs), "to generate", file=sys.stderr)
 n = 0
-with cf.ThreadPoolExecutor(6) as ex, out.open("w") as f:
+with cf.ThreadPoolExecutor(6) as ex, out.open(mode) as f:
     for fut in cf.as_completed([ex.submit(gen, *j) for j in jobs]):
         try: row = fut.result()
         except Exception as e: print("error:", e, file=sys.stderr); continue
