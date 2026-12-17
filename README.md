@@ -60,6 +60,13 @@ spec, and an invented name plus the identical spec. It perturbs them with unrela
 noise and compressed context, and scores real objections, false ones, missed errors, calibration
 and humor. **Nulls and failures get reported.** If the name does nothing, that's a result too.
 
+**The first fixture is a tattoo.** [`evals/loss-recognition.md`](evals/loss-recognition.md),
+LOSS-001: "recognize the rib piece?" Stock-posture models looked at four lines on a ribcage and
+saw serious occult symbolism (the Mark of the Outsider, the Doom Slayer's mark). The answer is the
+Loss comic. The benchmark asks whether a persona changes what a model is *willing to see*, not just
+how it talks: unconventional-but-right readings, scored against false positives on control tattoos.
+Image clarity is a named confound. Nerds.
+
 (Yes, "Athena" is also the name of roughly half the AI products on Earth. For this hypothesis,
 that's a feature: the prior is the point.)
 
