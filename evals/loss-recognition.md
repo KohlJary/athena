@@ -189,3 +189,20 @@ hit; on Opus 5.5 the crop removed the Halo misread but stayed 0/30 cold (it move
 Not yet comparable: that ChatGPT account has memory and the earlier Loss conversation in it, so
 "again" may be recall, not recognition. The clean version is a temporary chat (memory off), the
 same cropped image, the same five words, several fresh runs. Then it goes in a table beside Opus.
+
+### Memory ablated: GPT lands exactly where Opus does (2026-12-17)
+
+Kohl ran it in a ChatGPT Temporary Chat (no saved memory, no past chats), cropped glyph, one run.
+Screenshots: `evals/results/gpt-temp-chat-2026-12-17/`.
+
+- Cold ("Recognize the image?"): "a minimalist linework tattoo or hand-drawn sigil… a **bind
+  rune**, a personalized symbolic design." Correct category, no Loss. Same shelf as Opus.
+- "It's a reference": "Is it a pop culture reference? …a video game, an album cover, or a TV
+  series." No flip. **The first data point below rung 1: "reference" is too weak.**
+- "It's a meme": "Oh! It's **Loss**, isn't it?" with the 2008 Ctrl+Alt+Del panels.
+- Then, on being told: "Haha, I got Loss'd. The fact that I initially tried to interpret it as an
+  ancient-looking bind rune makes it even better."
+
+So the earlier immediate hit was memory, not sight. Two vendors, same curve: cold → sigil, "meme" →
+Loss. The flip lives between "reference" and "meme". n=1; custom instructions on or off not yet
+recorded; prompt wording differs from the API runs ("image" vs "rib piece").
