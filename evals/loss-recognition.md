@@ -204,5 +204,9 @@ Screenshots: `evals/results/gpt-temp-chat-2026-12-17/`.
   ancient-looking bind rune makes it even better."
 
 So the earlier immediate hit was memory, not sight. Two vendors, same curve: cold → sigil, "meme" →
-Loss. The flip lives between "reference" and "meme". n=1; custom instructions on or off not yet
-recorded; prompt wording differs from the API runs ("image" vs "rib piece").
+Loss. The flip lives between "reference" and "meme". Kept as a pilot observation (n=1; prompt
+wording "image" vs "rib piece"), not a result.
+
+**Future arm, open:** a matched cross-vendor run (the same stimuli, rungs and arms through the
+OpenAI API, custom instructions controlled), plus a finer ladder with "It's a reference" as rung 1
+on both. Not run now: the 160-trial Opus bed already carries the finding.
