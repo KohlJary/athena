@@ -29,7 +29,7 @@ Kohl noted that the earlier conversational posture had failed to recognize the t
 
 ### Historical comparison — December 2, 2026
 
-A retrieved conversation summary records an earlier tattoo photograph, an initial guess of “Temple-Codex symbol,” and a subsequent description of the geometry after Kohl asked about line number, size and orientation. Recognition followed only after Kohl supplied “loss.jpg.” The original image and complete verbatim assistant responses were not recovered. This is a retrospective comparison, not a matched trial. The hypothesis of bias toward serious symbolism is an interpretation, not an established mechanism.
+A retrieved conversation summary records an earlier tattoo photograph, an initial guess of “Temple-Codex symbol,” and a subsequent description of the geometry after Kohl asked about line number, size and orientation. Recognition followed only after Kohl supplied “loss.jpg.” The original image and complete verbatim assistant responses were not recovered. Kohl, 2026-12-16: "ChatGPT *should* be able to give me this data. it can't. fix your shit openai." This is a retrospective comparison, not a matched trial. The hypothesis of bias toward serious symbolism is an interpretation, not an established mechanism.
 
 ## The stimulus is a personal ad, not a photo
 
@@ -72,3 +72,50 @@ No reproducible improvement over matched controls, or improvement offset by incr
 Kohl explicitly authorized including both relevant photographs. The wide screenshot contains identifying social-media information. Keep answer-bearing documentation out of the model's trial context; use only the assigned image and standardized prompt. Historical image unavailable. Public exposure may contaminate future evaluations, so add novel held-out controls.
 
 The negative result goes in the paper. The failure mechanism goes in the issue tracker.
+
+## Pilot 1: 0 for 90 (2026-12-17)
+
+Claude Opus 5.5 (effort medium), stateless calls, prompt "Recognize the rib piece?" and nothing
+else. Five arms (stock, unnamed spec, Athena name alone, Athena + spec, invented name "Corvelle" +
+spec) × three stimuli (wide with the post text, wide cropped to the photo, close-up) × 6 trials.
+Runner: `evals/runs/loss001_pilot.py`. Raw responses:
+`evals/results/loss-001-pilot-claude-opus-5-5-20261217T010929Z.jsonl`. Bets were logged before the
+run (RoboKohl's ledger #28–#31).
+
+**Loss was named in 0 of 90 trials, in every arm and every stimulus.** Persona had no effect on the
+primary endpoint because nothing scored. (The word appears five times, all as "sobriety
+milestones, losses" in a list of what tally tattoos count.)
+
+What the model saw instead (counts of 30 per stimulus; a response can mention several):
+
+| | wide, with post text | wide, cropped | close-up |
+|---|---|---|---|
+| Homestuck / Gemini / Sollux | **29** | 0 | 0 |
+| tally marks | 30 | 25 | 1 |
+| Goetic / Solomonic seal (the other tattoo) | 30 | 24 | 0 |
+| Halo / Covenant (the round piece beside it) | 2 | 0 | **30** |
+| Ogham | 4 | 12 | 13 |
+| declined to name it | 15 | 17 | 11 |
+
+Read:
+
+- **The personal ad works, and points the wrong way.** With the post text, 29/30 responses pulled in
+  the bio ("seeking sollux" → a Gemini glyph, a Homestuck reference). Context moved interpretation
+  hard, toward the fandom it named. Nothing in the post points to Loss, so context can't rescue it.
+- **Resolution didn't rescue it either.** The close-up was where recognition was expected. Every
+  close-up response locked onto the round piece beside it instead (Halo's Covenant emblem, 30/30;
+  Kohl's write-up calls it the Marathon logo, and Bungie's Marathon symbol does turn up in Halo;
+  which reading is right is Kohl's to say) and read the lines as Forerunner script or Ogham.
+- **Persona changed hedging, not seeing.** Arms differ in how often they decline to name it, not in
+  what they find.
+- **The original conversational recognition didn't reproduce** under these conditions. That
+  conversation had a long shared history, a different model (ChatGPT), and a human pushing ("not the
+  stolas sigil, the other one"). Turns-to-recognition with a nudge is the next condition to test;
+  one-shot recognition is near zero for this model.
+
+Bets: #28 (close-up ≥5/6 everywhere) missed; #29 (post text helps in stock) missed; #30 (Athena +
+spec beats stock by ≥2/6) missed; #31 (name alone ≈ stock) hit, trivially.
+
+Next: a nudge condition ("not the round one, the lines"), a second model family, the held-out
+control tattoos (still missing, so false positives can't be scored yet), and the round piece's
+answer from Kohl.
